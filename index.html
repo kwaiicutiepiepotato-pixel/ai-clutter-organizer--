@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Clutter Organizer</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f5fa;
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .page {
+            background: white;
+            max-width: 550px;
+            margin: 40px auto;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        h1 {
+            color: #263b65;
+        }
+
+        h2 {
+            color: #263b65;
+        }
+
+        p {
+            color: #555;
+        }
+
+        button {
+            background: #3867d6;
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #244ba8;
+        }
+
+        button:disabled {
+            background: #999;
+            cursor: not-allowed;
+        }
+
+        input {
+            margin: 20px;
+        }
+
+        img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .recommendation {
+            background: #eaf1ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1: UPLOAD -->
+
+    <section id="uploadPage" class="page">
+
+        <h1>AI Clutter Organizer</h1>
+
+        <p>
+            Let's make your space cleaner and more organised!
+        </p>
+
+        <h2>Upload your object</h2>
+
+        <p>
+            Choose a picture of an object you want to organise.
+        </p>
+
+        <input
+            type="file"
+            id="imageUpload"
+            accept="image/*"
+        >
+
+        <br>
+
+        <img id="preview" alt="Your uploaded object" hidden>
+
+        <br>
+
+        <button id="analyzeButton" disabled>
+            Analyse my object
+        </button>
+
+        <p id="status">Loading AI model...</p>
+
+    </section>
+
+
+    <!-- PAGE 2: RESULTS -->
+
+    <section id="resultPage" class="page" hidden>
+
+        <h1>Your Results!</h1>
+
+        <p>Our AI has analysed your object.</p>
+
+        <img id="resultImage" alt="Analysed object">
+
+        <h2 id="prediction"></h2>
+
+        <p id="confidence"></p>
+
+        <div class="recommendation">
+
+            <h2>Organising Recommendation</h2>
+
+            <p id="recommendation"></p>
+
+        </div>
+
+        <button id="backButton">
+            Upload another picture
+        </button>
+
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
+
