@@ -5,7 +5,7 @@ let selectedImage = null;
 const recommendations = {
     "Books": "Place your books on a bookshelf.",
     "Clothes": "Put your clothes in a wardrobe.",
-    "Stationery": "Organise your stationery in a desk organiser.",
+    "Stationary": "Organise your stationery in a desk organiser.",
     "Toys": "Keep your toys in a storage box.",
     "Dishes": "Put your dishes in a kitchen cupboard.",
     "Trash": "Put rubbish in the appropriate waste bin.",
